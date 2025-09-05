@@ -1,6 +1,6 @@
 
 const { Router } = require("express");
-const { homePage, signup, signupPage, loginPage, logout } = require("../controllers");
+const { homePage, signup, signupPage, loginPage, logout, ensureAuthenticated } = require("../controllers");
 const passport = require("passport");
 
 const router = Router();
@@ -14,5 +14,8 @@ router.get('/login',loginPage);
 router.post('/login',passport.authenticate('local',{successRedirect:'/',failureRedirect:'/login'}));
 
 router.get('/logout',logout)
+router.get("/profile", ensureAuthenticated, (req, res) => {
+  res.render("profile", { user: req.user });
+});
 
 module.exports = router;
