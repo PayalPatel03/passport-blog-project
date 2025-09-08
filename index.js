@@ -24,6 +24,12 @@ app.use(passport.session());
 app.use(express.static('public'));
 
 app.use('/',require('./routes'));
+app.get('/tables',(req,res)=>{
+    return res.render('./pages/tables')
+})
+app.get('/forms',(req,res)=>{
+    return res.render('./pages/form-basic')
+})
 
 app.listen(port,(err)=>{
     if(!err){
