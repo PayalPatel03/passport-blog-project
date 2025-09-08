@@ -38,17 +38,15 @@ module.exports.postEditProfile = async (req, res) => {
   try {
     const { username, email } = req.body;
 
-    // build update data
     let updateData = { username, email };
 
-    // if user uploaded new file
     if (req.file) {
       updateData.avatar = "/uploads/" + req.file.filename;
     }
 
     const user = await User.findByIdAndUpdate(req.user._id, updateData, { new: true });
 
-    // update session user so UI reflects immediately
+    // update session values
     req.user.username = user.username;
     req.user.email = user.email;
     req.user.avatar = user.avatar;
@@ -59,4 +57,3 @@ module.exports.postEditProfile = async (req, res) => {
     res.redirect("/settings");
   }
 };
-

@@ -11,8 +11,11 @@ const app = express();
 app.set('view engine','ejs');
 app.use(bodyParser.urlencoded({extended:true}));
 
+app.use(express.json());
+
+
 app.use(session({
-    secret:'Dhaval',
+    secret:'Abcd',
     resave:false,
     saveUninitialized:false,
     cookie : {maxAge: 1000*60*60}
